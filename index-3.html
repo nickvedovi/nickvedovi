@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nick Vedovi</title>
+  <meta name="description" content="Nick Vedovi — Account Executive, content creator, and Southern California enthusiast based in Newport Beach, CA." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy:      #021B35;
+      --ocean:     #0C447C;
+      --blue:      #185FA5;
+      --sky:       #378ADD;
+      --mist:      #B5D4F4;
+      --fog:       #E6F1FB;
+      --white:     #FFFFFF;
+      --text-primary:   #0D1B2A;
+      --text-secondary: #4A6583;
+      --text-muted:     #8AAAC8;
+      --border:         rgba(24, 95, 165, 0.12);
+      --bg:             #F7FAFE;
+      --card-bg:        #FFFFFF;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+      --transition: 0.2s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* NAV */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 60px;
+      background: rgba(2, 27, 53, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      background: var(--blue);
+      padding: 7px 18px;
+      border-radius: 20px;
+      transition: background var(--transition);
+    }
+    .nav-cta:hover { background: var(--sky); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 24px 80px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--navy) 0%, var(--ocean) 50%, var(--blue) 100%);
+    }
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(55,138,221,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-bg-circle.c1 { width: 600px; height: 600px; top: -100px; right: -150px; }
+    .hero-bg-circle.c2 { width: 400px; height: 400px; bottom: -80px; left: -100px; }
+
+    .hero-photo {
+      position: relative;
+      z-index: 2;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.3);
+      overflow: hidden;
+      margin: 0 auto 24px;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+      background: linear-gradient(135deg, var(--mist), var(--blue));
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-photo-initials {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 32px; color: var(--fog);
+    }
+
+    .hero-eyebrow {
+      position: relative; z-index: 2;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--mist);
+      letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 16px;
+      background: rgba(255,255,255,0.08);
+      padding: 5px 14px; border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .hero-eyebrow::before { content: "📍"; font-size: 11px; }
+
+    .hero h1 {
+      position: relative; z-index: 2;
+      font-family: var(--font-display);
+      font-size: clamp(42px, 7vw, 72px);
+      font-weight: 700; color: var(--white);
+      letter-spacing: -0.03em; line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    .hero h1 em { font-style: italic; color: var(--mist); }
+
+    .hero-tagline {
+      position: relative; z-index: 2;
+      font-size: 16px; color: rgba(255,255,255,0.65);
+      max-width: 480px; margin: 0 auto 32px; line-height: 1.7;
+    }
+
+    .hero-pills {
+      position: relative; z-index: 2;
+      display: flex; gap: 10px;
+      justify-content: center; flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 13px; font-weight: 500;
+      padding: 9px 20px; border-radius: 24px;
+      transition: all var(--transition); cursor: pointer;
+    }
+    .pill-outline {
+      color: rgba(255,255,255,0.85);
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.08);
+    }
+    .pill-outline:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.4); }
+    .pill-solid { background: var(--white); color: var(--ocean); border: 1px solid transparent; }
+    .pill-solid:hover { background: var(--fog); }
+
+    .hero-scroll {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 6px; font-size: 11px; color: rgba(255,255,255,0.35);
+      letter-spacing: 0.06em; text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll::after { content: ""; width: 1px; height: 32px; background: rgba(255,255,255,0.2); }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* SECTIONS */
+    .section { padding: 80px 40px; max-width: 900px; margin: 0 auto; }
+    .section-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700; color: var(--text-primary);
+      letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 12px;
+    }
+    .section-title em { font-style: italic; color: var(--blue); }
+    .section-body { font-size: 15px; color: var(--text-secondary); line-height: 1.8; max-width: 580px; }
+    .divider { width: 100%; height: 1px; background: var(--border); }
+
+    /* CAREER */
+    .career-wrap { background: var(--white); }
+    .career-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px; margin: 36px 0;
+    }
+    .stat-card {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--ocean) 100%);
+      border-radius: var(--radius-md); padding: 20px 20px 18px;
+      position: relative; overflow: hidden;
+    }
+    .stat-card::after {
+      content: ""; position: absolute; top: -20px; right: -20px;
+      width: 80px; height: 80px; border-radius: 50%;
+      background: rgba(55,138,221,0.2);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 32px; font-weight: 700; color: var(--mist);
+      letter-spacing: -0.02em; line-height: 1; margin-bottom: 6px;
+    }
+    .stat-label { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.4; }
+
+    .career-timeline { margin-top: 36px; display: flex; flex-direction: column; gap: 0; }
+    .timeline-item {
+      display: flex; gap: 20px;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--blue); margin-top: 6px; flex-shrink: 0;
+    }
+    .timeline-role { font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
+    .timeline-company { font-size: 13px; color: var(--blue); margin-bottom: 4px; }
+    .timeline-years { font-size: 12px; color: var(--text-muted); }
+
+    /* CONTENT */
+    .content-wrap { background: var(--bg); }
+    .yt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px; margin-top: 36px;
+    }
+    .yt-card {
+      border-radius: var(--radius-md); overflow: hidden;
+      background: var(--white); border: 1px solid var(--border);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .yt-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(24,95,165,0.12); }
+    .yt-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+    .yt-thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .yt-info { padding: 14px 16px 16px; }
+    .yt-title { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; line-height: 1.4; }
+    .yt-meta { font-size: 12px; color: var(--text-muted); }
+
+    .insta-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 48px; margin-bottom: 16px;
+    }
+    .insta-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
+    .insta-link { font-size: 13px; color: var(--blue); font-weight: 500; }
+    .insta-link:hover { text-decoration: underline; }
+    .insta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .insta-tile {
+      aspect-ratio: 1; border-radius: var(--radius-sm); overflow: hidden;
+      background: var(--mist); cursor: pointer;
+    }
+    .insta-tile a { display: block; width: 100%; height: 100%; }
+    .ig-ph {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; height: 100%; min-height: 70px; font-size: 26px;
+      transition: transform 0.3s ease;
+    }
+    .insta-tile:hover .ig-ph { transform: scale(1.08); }
+    .ig-ph-1 { background: linear-gradient(135deg, #B5D4F4, #378ADD); }
+    .ig-ph-2 { background: linear-gradient(135deg, #378ADD, #021B35); }
+    .ig-ph-3 { background: linear-gradient(135deg, #0C447C, #B5D4F4); }
+    .ig-ph-4 { background: linear-gradient(135deg, #021B35, #185FA5); }
+    .ig-ph-5 { background: linear-gradient(135deg, #B5D4F4, #0C447C); }
+    .ig-ph-6 { background: linear-gradient(135deg, #185FA5, #85B7EB); }
+    .ig-ph-7 { background: linear-gradient(135deg, #85B7EB, #B5D4F4); }
+    .ig-ph-8 { background: linear-gradient(135deg, #0C447C, #021B35); }
+
+    /* LIFE */
+    .life-wrap { background: var(--white); }
+    .life-tiles {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 10px; margin: 36px 0;
+    }
+    .life-tile {
+      border-radius: var(--radius-md); padding: 20px 16px;
+      display: flex; flex-direction: column; align-items: flex-start;
+      gap: 8px; min-height: 110px; position: relative; overflow: hidden;
+    }
+    .lt-1 { background: linear-gradient(135deg, #B5D4F4, #378ADD); }
+    .lt-2 { background: linear-gradient(135deg, #021B35, #0C447C); }
+    .lt-3 { background: linear-gradient(135deg, #185FA5, #85B7EB); }
+    .lt-4 { background: linear-gradient(135deg, #0C447C, #185FA5); }
+    .lt-5 { background: linear-gradient(135deg, #85B7EB, #B5D4F4); }
+    .lt-6 { background: linear-gradient(135deg, #042C53, #378ADD); }
+    .life-icon { font-size: 26px; }
+    .life-name { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.9); line-height: 1.3; }
+    .life-detail { font-size: 11px; color: rgba(255,255,255,0.6); }
+
+    .life-photos {
+      display: grid; grid-template-columns: 2fr 1fr;
+      grid-template-rows: 1fr 1fr; gap: 10px; margin-top: 36px; height: 300px;
+    }
+    .life-photo { border-radius: var(--radius-md); overflow: hidden; background: var(--mist); }
+    .life-photo.large { grid-row: 1 / 3; }
+    .life-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .lp-ph {
+      width: 100%; height: 100%; display: flex;
+      align-items: center; justify-content: center; font-size: 36px;
+    }
+    .lp-ph-1 { background: linear-gradient(135deg, var(--mist), var(--sky)); }
+    .lp-ph-2 { background: linear-gradient(135deg, var(--ocean), var(--blue)); }
+    .lp-ph-3 { background: linear-gradient(135deg, var(--navy), var(--mist)); }
+
+    /* GOALS */
+    .goals-wrap { background: var(--bg); }
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 14px; margin-top: 36px;
+    }
+    .goal-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 22px 22px 20px;
+      display: flex; gap: 16px; align-items: flex-start;
+      transition: box-shadow var(--transition);
+    }
+    .goal-card:hover { box-shadow: 0 8px 24px rgba(24,95,165,0.08); }
+    .goal-icon-wrap {
+      width: 44px; height: 44px; border-radius: var(--radius-sm);
+      background: var(--fog); display: flex; align-items: center;
+      justify-content: center; font-size: 22px; flex-shrink: 0;
+    }
+    .goal-title { font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; line-height: 1.3; }
+    .goal-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+
+    /* FOOTER */
+    footer { background: var(--navy); padding: 48px 40px 36px; }
+    .footer-inner {
+      max-width: 900px; margin: 0 auto;
+      display: flex; justify-content: space-between;
+      align-items: flex-start; gap: 32px; flex-wrap: wrap;
+    }
+    .footer-brand { font-family: var(--font-display); font-size: 22px; color: var(--white); margin-bottom: 8px; }
+    .footer-location { font-size: 13px; color: rgba(255,255,255,0.4); }
+    .footer-links-col { display: flex; flex-direction: column; gap: 10px; }
+    .footer-link { font-size: 13px; color: rgba(255,255,255,0.55); transition: color var(--transition); }
+    .footer-link:hover { color: var(--white); }
+    .footer-bottom {
+      max-width: 900px; margin: 32px auto 0;
+      padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.07);
+      font-size: 12px; color: rgba(255,255,255,0.25);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 680px) {
+      .nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .section { padding: 60px 20px; }
+      .career-stats { grid-template-columns: 1fr 1fr; }
+      .life-tiles { grid-template-columns: 1fr 1fr; }
+      .goals-grid { grid-template-columns: 1fr; }
+      .yt-grid { grid-template-columns: 1fr; }
+      .life-photos { height: 220px; }
+      footer { padding: 40px 20px 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-scroll { animation: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-logo">Nick Vedovi</div>
+    <ul class="nav-links">
+      <li><a href="#career">Career</a></li>
+      <li><a href="#content">Content</a></li>
+      <li><a href="#life">Life</a></li>
+      <li><a href="#goals">Goals</a></li>
+    </ul>
+    <a href="mailto:NorCalNiche@gmail.com" class="nav-cta">Say hello</a>
+  </nav>
+
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-bg-circle c1" aria-hidden="true"></div>
+    <div class="hero-bg-circle c2" aria-hidden="true"></div>
+
+    <div class="hero-photo" aria-label="Photo of Nick Vedovi">
+      <!--
+        TO ADD YOUR PHOTO:
+        1. Save a headshot photo named photo.jpg in the same folder as this file on GitHub
+        2. Delete the line below and replace with: <img src="photo.jpg" alt="Nick Vedovi" />
+      -->
+      <div class="hero-photo-initials" aria-hidden="true">NV</div>
+    </div>
+
+    <div class="hero-eyebrow">Newport Beach, California</div>
+    <h1>Nick <em>Vedovi</em></h1>
+    <p class="hero-tagline">Sales professional, content creator, dog dad, and Southern California enthusiast.</p>
+
+    <div class="hero-pills">
+      <a href="https://drive.google.com/file/d/13kRaNCWuKEsC0IrCvtvpqOd6yPVVHmJT/view?usp=share_link" class="pill pill-solid" target="_blank" rel="noopener">📄 Resume</a>
+      <a href="https://www.linkedin.com/in/nickvedovi" class="pill pill-outline" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/@LyfeOutdoor" class="pill pill-outline" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/norcalniche/" class="pill pill-outline" target="_blank" rel="noopener">Instagram</a>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">scroll</div>
+  </section>
+
+
+  <!-- CAREER -->
+  <div class="career-wrap" id="career">
+    <div class="section">
+      <span class="section-eyebrow">💼 Sales Career</span>
+      <h2 class="section-title">A decade of<br><em>full cycle selling</em></h2>
+      <p class="section-body">
+        Currently an Account Executive at SupplierGateway, where I rebuilt outbound sequences,
+        improved pipeline efficiency, and closed the largest deal in company history. My background
+        spans SaaS, technology, and renewable energy — always with full cycle ownership from
+        first call to closed won. UC Santa Barbara grad, bilingual in English and Spanish.
+      </p>
+      <div class="career-stats" role="list" aria-label="Career highlights">
+        <div class="stat-card" role="listitem">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Years in full cycle sales</div>
+        </div>
+        <div class="stat-card" role="listitem">
+          <div class="stat-num">No.&nbsp;1</div>
+          <div class="stat-label">Largest deal in company history</div>
+        </div>
+        <div class="stat-card" role="listitem">
+          <div class="stat-num">62%</div>
+          <div class="stat-label">Lift in lead to close rate</div>
+        </div>
+        <div class="stat-card" role="listitem">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Languages — English and Spanish</div>
+        </div>
+      </div>
+      <div class="career-timeline" role="list" aria-label="Work history">
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-content">
+            <div class="timeline-role">Account Executive</div>
+            <div class="timeline-company">SupplierGateway</div>
+            <div class="timeline-years">2022 — Present</div>
+          </div>
+        </div>
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-content">
+            <div class="timeline-role">Prior roles in SaaS and renewable energy</div>
+            <div class="timeline-company">Various companies</div>
+            <div class="timeline-years">2015 — 2022</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- CONTENT -->
+  <div class="content-wrap" id="content">
+    <div class="section">
+      <span class="section-eyebrow">🎥 Content</span>
+      <h2 class="section-title">YouTube and<br><em>social media</em></h2>
+      <p class="section-body">
+        Creating content around the outdoors, lifestyle, and life in Southern California over at
+        <a href="https://www.youtube.com/@LyfeOutdoor" target="_blank" rel="noopener" style="color:var(--blue);font-weight:500;">@LyfeOutdoor</a>.
+      </p>
+
+      <div class="yt-grid">
+        <div class="yt-card">
+          <div class="yt-thumb">
+            <iframe
+              src="https://www.youtube.com/embed/4UIArhZTER0"
+              title="LyfeOutdoor video 1"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen loading="lazy">
+            </iframe>
+          </div>
+          <div class="yt-info">
+            <div class="yt-title">Watch on YouTube</div>
+            <div class="yt-meta">@LyfeOutdoor</div>
+          </div>
+        </div>
+
+        <div class="yt-card">
+          <div class="yt-thumb">
+            <iframe
+              src="https://www.youtube.com/embed/bB6pu9MdZO0"
+              title="LyfeOutdoor video 2"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen loading="lazy">
+            </iframe>
+          </div>
+          <div class="yt-info">
+            <div class="yt-title">Watch on YouTube</div>
+            <div class="yt-meta">@LyfeOutdoor</div>
+          </div>
+        </div>
+
+        <div class="yt-card">
+          <div class="yt-thumb">
+            <iframe
+              src="https://www.youtube.com/embed/p4NIwcWi6a8"
+              title="LyfeOutdoor video 3"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen loading="lazy">
+            </iframe>
+          </div>
+          <div class="yt-info">
+            <div class="yt-title">Watch on YouTube</div>
+            <div class="yt-meta">@LyfeOutdoor</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="insta-header">
+        <span class="insta-label">📸 Instagram</span>
+        <a href="https://www.instagram.com/norcalniche/" class="insta-link" target="_blank" rel="noopener">@norcalniche →</a>
+      </div>
+      <!--
+        INSTAGRAM PHOTOS:
+        To replace these placeholders with real photos:
+        1. Save photos from your Instagram as ig1.jpg, ig2.jpg ... ig8.jpg
+        2. Upload them to GitHub alongside this file
+        3. Replace each placeholder div with:
+           <a href="https://www.instagram.com/norcalniche/" target="_blank"><img src="ig1.jpg" alt="Photo" /></a>
+      -->
+      <div class="insta-grid">
+        <div class="insta-tile"><a href="https://www.instagram.com/norcalniche/" target="_blank" rel="noopener"><div class="ig-ph ig-ph-1">🌊</div></a></div>
+        <div class="insta-tile"><a href="https://www.instagram.com/norcalniche/" target="_blank" rel="noopener"><div class="ig-ph ig-ph-2">🐕</div></a></div>
+        <div class="insta-tile"><a href="https://www.instagram.com/norcalniche/" target="_blank" rel="noopener"><div class="ig-ph ig-ph-3">🏔️</div></a></div>
+        <div class="insta-tile"><a href="https://www.instagram.com/norcalniche/" target="_blank" rel="noopener"><div class="ig-ph ig-ph-4">🍳</div></a></div>
+        <div class="insta-tile"><a href="https://www.instagram.com/norcalniche/" target="_blank" rel="noopener"><div class="ig-ph ig-ph-5">📈</div></a></div>
+        <div class="insta-tile"><a href="https://www.instagram.com/norcalniche/" target="_blank" rel="noopener"><div class="ig-ph ig-ph-6">🎮</div></a></div>
+        <div class="insta-tile"><a href="https://www.instagram.com/norcalniche/" target="_blank" rel="noopener"><div class="ig-ph ig-ph-7">🌅</div></a></div>
+        <div class="insta-tile"><a href="https://www.instagram.com/norcalniche/" target="_blank" rel="noopener"><div class="ig-ph ig-ph-8">🌮</div></a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- PERSONAL LIFE -->
+  <div class="life-wrap" id="life">
+    <div class="section">
+      <span class="section-eyebrow">🌊 Personal Life</span>
+      <h2 class="section-title">Outside<br><em>the desk</em></h2>
+      <p class="section-body">
+        Born and raised in Southern California. Weekends involve hiking dog friendly trails around
+        Laguna Beach, experimenting in the kitchen, following the markets, and exploring the Orange
+        County food scene. Big believer in staying curious whether that is on a trail, at a stove,
+        or in a spreadsheet.
+      </p>
+      <div class="life-tiles" role="list" aria-label="Personal interests">
+        <div class="life-tile lt-1" role="listitem"><span class="life-icon">🐕</span><div class="life-name">Dog dad</div><div class="life-detail">My best co-pilot</div></div>
+        <div class="life-tile lt-2" role="listitem"><span class="life-icon">🥾</span><div class="life-name">Laguna hikes</div><div class="life-detail">Best trails in OC</div></div>
+        <div class="life-tile lt-3" role="listitem"><span class="life-icon">🍳</span><div class="life-name">Cooking</div><div class="life-detail">Always experimenting</div></div>
+        <div class="life-tile lt-4" role="listitem"><span class="life-icon">📈</span><div class="life-name">Investing</div><div class="life-detail">Long term thinker</div></div>
+        <div class="life-tile lt-5" role="listitem"><span class="life-icon">🎮</span><div class="life-name">Gaming</div><div class="life-detail">Halo franchise fan</div></div>
+        <div class="life-tile lt-6" role="listitem"><span class="life-icon">🌮</span><div class="life-name">OC food scene</div><div class="life-detail">Always exploring</div></div>
+      </div>
+      <!--
+        LIFE PHOTOS:
+        Upload 3 personal photos to GitHub named life1.jpg, life2.jpg, life3.jpg
+        Then replace each placeholder div with: <img src="life1.jpg" alt="Description" />
+      -->
+      <div class="life-photos" aria-label="Personal photos">
+        <div class="life-photo large"><div class="lp-ph lp-ph-1">🌅</div></div>
+        <div class="life-photo"><div class="lp-ph lp-ph-2">🐕</div></div>
+        <div class="life-photo"><div class="lp-ph lp-ph-3">🌊</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- GOALS -->
+  <div class="goals-wrap" id="goals">
+    <div class="section">
+      <span class="section-eyebrow">🎯 Goals</span>
+      <h2 class="section-title">What I am<br><em>working toward</em></h2>
+      <p class="section-body">Big believer in writing goals down and sharing them. Here is what I am building toward.</p>
+      <div class="goals-grid">
+        <div class="goal-card">
+          <div class="goal-icon-wrap">💼</div>
+          <div>
+            <div class="goal-title">Land my next great sales role</div>
+            <div class="goal-desc">Pursuing Senior AE roles at high growth SaaS companies where I can own the full cycle and make a real impact from day one.</div>
+          </div>
+        </div>
+        <div class="goal-card">
+          <div class="goal-icon-wrap">🎥</div>
+          <div>
+            <div class="goal-title">Grow LyfeOutdoor to 10k</div>
+            <div class="goal-desc">Building a YouTube and Instagram presence around the outdoors and Southern California life. Aiming for 10k across platforms by end of year.</div>
+          </div>
+        </div>
+        <div class="goal-card">
+          <div class="goal-icon-wrap">🏠</div>
+          <div>
+            <div class="goal-title">Build toward financial independence</div>
+            <div class="goal-desc">Consistently investing, growing side income, and working toward owning property in Orange County.</div>
+          </div>
+        </div>
+        <div class="goal-card">
+          <div class="goal-icon-wrap">🐕</div>
+          <div>
+            <div class="goal-title">Grow Pawsitively Reliable Pet Care</div>
+            <div class="goal-desc">Scaling the pet care side business across Orange County as a trusted local service for dog walking and pet sitting.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Nick Vedovi</div>
+        <div class="footer-location">Newport Beach, California</div>
+      </div>
+      <div class="footer-links-col">
+        <a href="https://drive.google.com/file/d/13kRaNCWuKEsC0IrCvtvpqOd6yPVVHmJT/view?usp=share_link" class="footer-link" target="_blank" rel="noopener">Resume</a>
+        <a href="https://www.linkedin.com/in/nickvedovi" class="footer-link" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.youtube.com/@LyfeOutdoor" class="footer-link" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/norcalniche/" class="footer-link" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:NorCalNiche@gmail.com" class="footer-link">Email me</a>
+      </div>
+      <div class="footer-links-col">
+        <a href="#career" class="footer-link">Career</a>
+        <a href="#content" class="footer-link">Content</a>
+        <a href="#life" class="footer-link">Life</a>
+        <a href="#goals" class="footer-link">Goals</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Nick Vedovi · nickvedovi.com
+    </div>
+  </footer>
+
+</body>
+</html>
